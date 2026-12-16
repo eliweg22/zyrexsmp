@@ -1,381 +1,444 @@
 <!DOCTYPE html>
-<html lang="de" class="dark">
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zyrex-SMP | Server Startseite</title>
-        <!-- Das PNG-Logo für den Browsertab und die Taskbar -->
-    <link rel="icon" type="image/png" href="logo-taskbar.png">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            cyan: '#00D2FF',
-                            purple: '#9B51E0',
-                            darkBg: '#0b0e14',
-                            cardBg: '#131822',
-                            cardBorder: '#1f293d'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Server Startseite | Zyrex-SMP</title>
+  <link rel="icon" type="image/png" href="logo-taskbar.png" />
+  <meta name="theme-color" content="#0b0d12" />
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/zyrexsmp/manifest.json" />
+  <style>
+    :root {
+      --bg-main: #0b0d12;
+      --bg-card: #141720;
+      --bg-card-hover: #1b1f2b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #6366f1;
+      --ok: #22c55e;
+      --bad: #ef4444;
+    }
 
-    <style>
-        /* Glow Effects matching Zyrex-SMP Logo */
-        .text-gradient {
-            background: linear-gradient(135deg, #00D2FF 0%, #9B51E0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .btn-gradient {
-            background: linear-gradient(135deg, #00D2FF 0%, #9B51E0 100%);
-            transition: all 0.3s ease;
-        }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        .btn-gradient:hover {
-            opacity: 0.9;
-            box-shadow: 0 0 25px rgba(0, 210, 255, 0.4), 0 0 25px rgba(155, 81, 224, 0.4);
-            transform: translateY(-2px);
-        }
+    /* Obere Navigationsleiste */
+    .topbar {
+      width: 100%;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
 
-        .glow-card {
-            border: 1px solid transparent;
-            background-image: linear-gradient(#131822, #131822), linear-gradient(135deg, rgba(0, 210, 255, 0.3), rgba(155, 81, 224, 0.3));
-            background-origin: border-box;
-            background-clip: padding-box, border-box;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .glow-card:hover {
-            box-shadow: 0 8px 25px -5px rgba(0, 210, 255, 0.2), 0 8px 25px -5px rgba(155, 81, 224, 0.2);
-            transform: translateY(-3px);
-        }
+    /* Startseiten-Knopf (Haus-Symbol) */
+    .home-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      text-decoration: none;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      flex-shrink: 0;
+    }
 
-        /* Pulse Dot for Server Online Status */
-        .pulse-online {
-            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-            animation: pulse-green 2s infinite;
-        }
+    .home-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
 
-        @keyframes pulse-green {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-        }
+    .home-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent);
+    }
 
-        /* Backdrop blur menu overlay */
-        .menu-overlay {
-            background: rgba(11, 14, 20, 0.92);
-            backdrop-filter: blur(14px);
-        }
-    </style>
-    <!-- PWA Manifest & Theme Color -->
-<link rel="manifest" href="/zyrexsmp/manifest.json">
-<meta name="theme-color" content="#330099">
+    /* Hamburger-Knopf */
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .menu-btn:hover { background-color: var(--bg-card-hover); border-color: var(--accent); color: var(--text-main); }
+    .menu-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; transition: transform 0.3s ease; }
+    .menu-btn.open svg { transform: rotate(90deg); color: var(--text-main); }
+
+    /* Logo (logo.png) */
+    .logo-link { display: flex; align-items: center; }
+    .logo-link img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+    .logo-link img:hover { transform: scale(1.05); }
+
+    /* Vollbild-Navigationsmenü */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(11, 13, 18, 0.94);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .menu-overlay.show { display: flex; }
+    .menu-overlay.visible { opacity: 1; }
+    .menu-nav { width: 100%; max-width: 420px; padding: 0 24px; display: flex; flex-direction: column; gap: 16px; text-align: center; }
+    .menu-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+    .menu-link {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 14px 24px; border-radius: 12px;
+      background-color: var(--bg-card); border: 1px solid var(--border-subtle);
+      color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 1.05rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .menu-link:hover { background-color: var(--bg-card-hover); border-color: var(--accent); }
+    .menu-link.current { border-color: var(--accent); background-color: rgba(99, 102, 241, 0.15); }
+    .menu-link .icon { color: var(--accent); }
+
+    /* Hauptbereich für die Inhalte */
+    .content-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px;
+      flex: 1;
+    }
+
+    /* ---------- Gemeinsame Bausteine ---------- */
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .icon-fill { fill: currentColor; stroke: none; }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+    .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+    .btn-ghost {
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border-color: var(--border-subtle);
+    }
+    .btn-ghost:hover { background-color: var(--bg-card-hover); color: var(--text-main); border-color: var(--accent); filter: none; }
+
+    .page-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .muted { color: var(--text-muted); }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 20px; }
+
+    .hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; margin-bottom: 32px; }
+    .hero-logo { max-width: min(100%, 420px); height: auto; object-fit: contain; }
+    .hero h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero h1 span { color: var(--accent); }
+
+    .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .status-card { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 20px; }
+    .status-card .icon-wrap { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background-color: var(--bg-main); border: 1px solid var(--border-subtle); color: var(--accent); }
+    .status-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+    .status-value { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background-color: var(--text-muted); }
+    .dot.online { background-color: var(--ok); }
+    .dot.offline { background-color: var(--bad); }
+    .is-online { color: var(--ok); }
+    .is-offline { color: var(--bad); }
+
+    .refresh-row { display: flex; justify-content: center; margin-bottom: 32px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 0.8s linear infinite; }
+
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 40px; }
+    .link-card { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text-main); transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
+    .link-card:hover { background-color: var(--bg-card-hover); border-color: var(--accent); transform: translateY(-1px); }
+    .link-card .icon-wrap { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background-color: var(--bg-main); border: 1px solid var(--border-subtle); color: var(--accent); flex-shrink: 0; }
+    .link-card strong { display: block; font-size: 1rem; }
+    .link-card small { color: var(--text-muted); font-size: 0.8rem; }
+    .link-card .arrow { margin-left: auto; color: var(--text-muted); }
+
+    .socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 14px; }
+    .social-btn { width: 44px; height: 44px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background-color: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-muted); text-decoration: none; transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
+    .social-btn:hover { transform: translateY(-1px); }
+    .social-btn.discord:hover { color: #5865f2; border-color: #5865f2; }
+    .social-btn.youtube:hover { color: #ff0000; border-color: #ff0000; }
+    .social-btn.twitch:hover { color: #9146ff; border-color: #9146ff; }
+    .copyright { text-align: center; font-size: 0.75rem; color: var(--text-muted); }
+  </style>
 </head>
-<body class="bg-[#0b0e14] text-gray-100 font-sans min-h-screen flex flex-col justify-between selection:bg-brand-cyan selection:text-black">
+<body>
 
-    <!-- HEADER / NAVIGATION BAR -->
-    <header class="sticky top-0 z-50 bg-[#0b0e14]/90 backdrop-blur-md border-b border-brand-cardBorder px-4 py-3">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            
-            <!-- Left Side: Toggle Button + Logo Image -->
-            <div class="flex items-center space-x-4">
-                <!-- Hamburger / Close Toggle Button -->
-                <button id="menu-btn" aria-label="Menü umschalten" class="z-50 text-gray-300 hover:text-white focus:outline-none p-2 rounded-lg hover:bg-brand-cardBg transition flex items-center justify-center w-10 h-10">
-                    <i id="menu-icon" class="fa-solid fa-bars text-2xl transition-transform duration-300"></i>
-                </button>
+  <!-- Oben links: Startseite (eliweg22.github.io) | Hamburger-Menü | Logo -->
+  <header class="topbar">
+    <div class="nav-left">
+      <a href="https://eliweg22.github.io/" class="home-btn" title="Startseite" aria-label="Startseite">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+        </svg>
+      </a>
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Menü umschalten" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path id="menu-path" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+      <a href="index.html" class="logo-link" aria-label="Zyrex SMP">
+        <img src="logo.png" alt="Zyrex SMP Logo" onerror="this.onerror=null; this.src='https://placehold.co/200x60/141720/6366f1?text=ZYREX-SMP';" />
+      </a>
+    </div>
+  </header>
 
-                <!-- Server Logo in Header -->
-                <a href="index.html" class="flex items-center space-x-2">
-                    <img src="logo.png" alt="Zyrex SMP Logo" class="h-10 w-auto object-contain hover:scale-105 transition-transform" onerror="this.onerror=null; this.src='https://placehold.co/200x60/131822/00D2FF?text=ZYREX-SMP';">
-                </a>
-            </div>
+  <!-- Navigationsmenü (Overlay) -->
+  <div id="nav-menu" class="menu-overlay">
+    <nav class="menu-nav">
+      <p class="menu-label">Navigation</p>
+      <a href="index.html" class="menu-link current"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>Startseite</a>
+      <a href="ip.html" class="menu-link"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg>Server-IP</a>
+      <a href="plan.html" class="menu-link"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Stats</a>
+      <a href="contact.html" class="menu-link"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Kontakt</a>
+    </nav>
+  </div>
 
-            <!-- Server Status Tag (Header Quick-View) -->
-            <div class="hidden sm:flex items-center space-x-2 bg-brand-cardBg px-3 py-1.5 rounded-full border border-brand-cardBorder">
-                <span class="w-2.5 h-2.5 bg-green-500 rounded-full pulse-online"></span>
-                <span class="text-xs font-semibold uppercase tracking-wider text-green-400">Online</span>
-            </div>
-        </div>
-    </header>
+  <main class="content-container">
+    <section class="hero">
+      <img src="logo.png" alt="Zyrex SMP Logo" class="hero-logo" onerror="this.style.display='none'" />
+      <h1>Willkommen zum <span>Zyrex-SMP!</span></h1>
+      <p class="muted">Der Minecraft-Server für den Streamer Zyrex</p>
+    </section>
 
-    <!-- OVERLAY NAVIGATION MENU -->
-    <div id="nav-menu" class="fixed inset-0 z-40 menu-overlay flex flex-col justify-center items-center hidden opacity-0 transition-opacity duration-300">
-        <nav class="w-full max-w-md px-6 text-center space-y-6">
-            <p class="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-4">Navigation</p>
-            
-            <!-- Startseite Link -->
-            <a href="index.html" class="block w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-cyan/20 to-brand-purple/20 border border-brand-cyan/50 text-white font-bold text-lg hover:border-brand-cyan transition shadow-lg">
-                <i class="fa-solid fa-house mr-3 text-brand-cyan"></i>Startseite
-            </a>
-            
-            <!-- IP Redirect Link -->
-            <a href="ip.html" class="block w-full py-3.5 px-6 rounded-xl bg-brand-cardBg border border-brand-cardBorder text-gray-200 font-semibold text-lg hover:text-white hover:border-brand-purple transition">
-                <i class="fa-solid fa-network-wired mr-3 text-brand-purple"></i>Server-IP
-            </a>
+    <!-- Live-Status -->
+    <section class="status-grid">
+      <div class="card status-card">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+        <span class="status-label">Server Status</span>
+        <span class="status-value"><span class="dot" id="status-dot"></span><span id="server-status">Lädt...</span></span>
+      </div>
+      <div class="card status-card">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <span class="status-label">Spieler Online</span>
+        <span class="status-value" id="player-count">Lädt...</span>
+      </div>
+      <div class="card status-card">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+        <span class="status-label">Minecraft Version</span>
+        <span class="status-value" id="server-version">Purpur 26.3</span>
+      </div>
+    </section>
 
-            <!-- Stats Link -->
-            <a href="plan.html" class="block w-full py-3.5 px-6 rounded-xl bg-brand-cardBg border border-brand-cardBorder text-gray-200 font-semibold text-lg hover:text-white hover:border-brand-purple transition">
-                <i class="fa-solid fa-chart-line mr-3 text-brand-purple"></i>Stats
-            </a>
-            
-            <!-- Kontakt Link -->
-            <a href="contact.html" class="block w-full py-3.5 px-6 rounded-xl bg-brand-cardBg border border-brand-cardBorder text-gray-200 font-semibold text-lg hover:text-white hover:border-brand-cyan transition">
-                <i class="fa-solid fa-envelope mr-3 text-brand-cyan"></i>Kontakt
-            </a>
-        </nav>
+    <div class="refresh-row">
+      <button id="refresh-btn" class="btn btn-ghost" type="button">
+        <svg class="icon" id="refresh-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        <span>Status aktualisieren</span>
+      </button>
     </div>
 
-    <!-- MAIN CONTENT AREA -->
-    <main class="flex-grow flex flex-col items-center justify-center px-4 py-8 max-w-5xl mx-auto w-full text-center">
-        
-        <!-- Big Prominent Hero Logo -->
-        <div class="mb-8 w-full flex justify-center">
-            <img src="logo.png" alt="Zyrex SMP Logo Banner" class="max-w-xs sm:max-w-md md:max-w-lg h-auto object-contain drop-shadow-[0_10px_25px_rgba(0,210,255,0.25)]" onerror="this.onerror=null; this.src='https://placehold.co/600x180/131822/00D2FF?text=ZYREX-SMP';">
-        </div>
+    <!-- Navigation zu den Unterseiten -->
+    <section class="link-grid">
+      <a href="ip.html" class="card link-card">
+        <span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></span>
+        <span><strong>Server-IP</strong><small>Java &amp; Bedrock</small></span>
+        <span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="plan.html" class="card link-card">
+        <span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
+        <span><strong>Stats</strong><small>Server Übersicht</small></span>
+        <span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="contact.html" class="card link-card">
+        <span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span><strong>Kontakt</strong><small>E-Mail &amp; Discord</small></span>
+        <span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </section>
 
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-3">
-            Willkommen zum <span class="text-gradient">Zyrex-SMP!</span>
-        </h1>
-        <p class="text-gray-400 max-w-xl text-sm sm:text-base mb-8">
-           Der Minecraft-Server für den Streamer Zyrex
-        </p>
+    <!-- Social Links -->
+    <div class="socials">
+      <a class="social-btn discord" href="https://discord.gg/4tgF4z6MFH" target="_blank" rel="noopener noreferrer" title="Discord" aria-label="Discord"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4c1.7.4 2.5 1 3.3 1.7a14 14 0 0 0-5-1.5 14 14 0 0 0-3 0 14 14 0 0 0-5 1.5c.8-.7 1.7-1.4 3.4-1.8L8.7 3a19.8 19.8 0 0 0-5 1.4C.5 9.1-.4 13.7.1 18.2a20 20 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a20 20 0 0 0 6-3c.6-5.2-.9-9.7-3.6-13.8zM8.3 15.5c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+      <a class="social-btn youtube" href="https://www.youtube.com/@zyreex_tv" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="social-btn twitch" href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener noreferrer" title="Twitch" aria-label="Twitch"><svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M11.6 11.1h-1.7V6.5h1.7v4.6zm4.6 0h-1.7V6.5h1.7v4.6zM6 1 2 5.1v13.8h4.6V23l4.1-4.1h3.4L21.9 11V1H6zm14.2 9.2-3 3h-4.6l-2.6 2.6v-2.6H6.6V2.7h13.6v7.5z"/></svg></a>
+    </div>
+    <p class="copyright">&copy; Zyrex-SMP. Hosted on Falixnodes. Alle Rechte vorbehalten.</p>
+  </main>
 
-        <!-- SERVER LIVE STATUS CARDS -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full mb-6">
-            
-            <!-- Card 1: Status -->
-            <div class="glow-card p-5 rounded-2xl flex flex-col items-center justify-center">
-                <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-400 mb-3">
-                    <i class="fa-solid fa-server text-lg"></i>
-                </div>
-                <span class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Server Status</span>
-                <div class="flex items-center space-x-2 mt-1">
-                    <span class="w-2.5 h-2.5 bg-green-500 rounded-full pulse-online"></span>
-                    <span id="server-status" class="text-lg font-bold text-white">Lädt...</span>
-                </div>
-            </div>
+  <script>
+    /* =======================================================
+       SERVER STATUS API LOGIK (mcping.me + mcstatus.io)
+    ======================================================= */
+    const QUERY_IP = "5.9.89.83:41468";
 
-            <!-- Card 2: Players -->
-            <div class="glow-card p-5 rounded-2xl flex flex-col items-center justify-center">
-                <div class="w-10 h-10 rounded-full bg-brand-cyan/10 flex items-center justify-center text-brand-cyan mb-3">
-                    <i class="fa-solid fa-users text-lg"></i>
-                </div>
-                <span class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Spieler Online</span>
-                <span id="player-count" class="text-lg font-bold text-white mt-1">Lädt...</span>
-            </div>
+    const statusEl = document.getElementById('server-status');
+    const dotEl = document.getElementById('status-dot');
+    const playersEl = document.getElementById('player-count');
+    const versionEl = document.getElementById('server-version');
 
-            <!-- Card 3: Version -->
-            <div class="glow-card p-5 rounded-2xl flex flex-col items-center justify-center">
-                <div class="w-10 h-10 rounded-full bg-brand-purple/10 flex items-center justify-center text-brand-purple mb-3">
-                    <i class="fa-solid fa-cube text-lg"></i>
-                </div>
-                <span class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Minecraft Version</span>
-                <span id="server-version" class="text-lg font-bold text-white mt-1">Purpur 26.3</span>
-            </div>
+    function setOnline(players, max, version) {
+      statusEl.textContent = "ONLINE";
+      statusEl.className = "is-online";
+      dotEl.className = "dot online";
+      playersEl.textContent = players + " / " + max;
+      if (version) versionEl.textContent = version;
+    }
 
-        </div>
+    function setOffline() {
+      statusEl.textContent = "OFFLINE";
+      statusEl.className = "is-offline";
+      dotEl.className = "dot offline";
+      playersEl.textContent = "0 / 0";
+      versionEl.textContent = "-";
+    }
 
-        <!-- REFRESH BUTTON FOR STATUS -->
-        <div class="mb-10">
-            <button id="refresh-btn" class="text-xs text-gray-400 hover:text-brand-cyan flex items-center space-x-2 bg-brand-cardBg border border-brand-cardBorder px-4 py-2 rounded-lg transition">
-                <i class="fa-solid fa-rotate-right" id="refresh-icon"></i>
-                <span>Status Aktualisieren</span>
-            </button>
-        </div>
+    // Beide APIs erlauben CORS direkt -> kein Proxy nötig. Die schnellere Antwort gewinnt.
+    function timeoutSignal(ms) {
+      const c = new AbortController();
+      setTimeout(() => c.abort(), ms);
+      return c.signal;
+    }
 
-        <!-- CALL TO ACTION REDIRECT BUTTON TO IP.HTML -->
-        <div class="w-full flex justify-center mb-6">
-            <a href="ip.html" class="btn-gradient px-8 py-4 rounded-xl text-black font-extrabold text-lg sm:text-xl flex items-center space-x-3 shadow-lg group">
-                <span>Server-IP</span>
-                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-            </a>
-        </div>
-
-    </main>
-
-    <!-- FOOTER (GOOGLE SITES STYLE - FOOTER AT BOTTOM CENTER) -->
-    <footer class="w-full border-t border-brand-cardBorder bg-[#080a0f] py-6 px-4">
-        <div class="max-w-5xl mx-auto flex flex-col items-center justify-center text-center space-y-4">
-            
-            <!-- Centered Social Icons -->
-            <div class="flex items-center justify-center space-x-6">
-                <!-- Discord Icon -->
-                <a href="https://discord.gg/4tgF4z6MFH" target="_blank" rel="noopener noreferrer" title="Discord" class="w-11 h-11 rounded-full bg-brand-cardBg border border-brand-cardBorder flex items-center justify-center text-gray-300 hover:text-[#5865F2] hover:border-[#5865F2] transition hover:scale-110">
-                    <i class="fa-brands fa-discord text-xl"></i>
-                </a>
-
-                <!-- YouTube Icon -->
-                <a href="https://www.youtube.com/@zyreex_tv" target="_blank" rel="noopener noreferrer" title="YouTube" class="w-11 h-11 rounded-full bg-brand-cardBg border border-brand-cardBorder flex items-center justify-center text-gray-300 hover:text-[#FF0000] hover:border-[#FF0000] transition hover:scale-110">
-                    <i class="fa-brands fa-youtube text-xl"></i>
-                </a>
-
-                <!-- Twitch Icon -->
-                <a href="https://www.twitch.tv/zyreex_tv" target="_blank" rel="noopener noreferrer" title="Twitch" class="w-11 h-11 rounded-full bg-brand-cardBg border border-brand-cardBorder flex items-center justify-center text-gray-300 hover:text-[#9146FF] hover:border-[#9146FF] transition hover:scale-110">
-                    <i class="fa-brands fa-twitch text-xl"></i>
-                </a>
-            </div>
-
-            <!-- Footer Text -->
-            <p class="text-xs text-gray-500">
-                &copy; Zyrex-SMP. Hosted on Falixnodes. Alle Rechte vorbehalten.
-            </p>
-        </div>
-    </footer>
-
-    <!-- INTERACTIVE JAVASCRIPT -->
-    <script>
-        const menuBtn = document.getElementById('menu-btn');
-        const menuIcon = document.getElementById('menu-icon');
-        const navMenu = document.getElementById('nav-menu');
-        let isOpen = false;
-
-        // Toggle Menu Function
-        function toggleMenu() {
-            isOpen = !isOpen;
-
-            if (isOpen) {
-                // Open Menu
-                navMenu.classList.remove('hidden');
-                setTimeout(() => {
-                    navMenu.classList.remove('opacity-0');
-                }, 10);
-                
-                // Change icon to white cross (Close)
-                menuIcon.classList.remove('fa-bars');
-                menuIcon.classList.add('fa-xmark', 'text-white', 'rotate-90');
-            } else {
-                // Close Menu
-                navMenu.classList.add('opacity-0');
-                setTimeout(() => {
-                    navMenu.classList.add('hidden');
-                }, 300);
-
-                // Change icon back to 3 stripes (Hamburger)
-                menuIcon.classList.remove('fa-xmark', 'text-white', 'rotate-90');
-                menuIcon.classList.add('fa-bars');
-            }
-        }
-
-        menuBtn.addEventListener('click', toggleMenu);
-
-        // Close menu on pressing Escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && isOpen) {
-                toggleMenu();
-            }
+    // 1) mcping.me
+    function queryMcping() {
+      return fetch("https://mcping.me/api/java/" + QUERY_IP, { signal: timeoutSignal(6000) })
+        .then(res => { if (!res.ok) throw new Error("mcping: Server offline"); return res.json(); })
+        .then(d => {
+          if (!d || !d.players) throw new Error("mcping: keine Daten");
+          return { online: d.players.online, max: d.players.maximum, version: d.version && d.version.broadcast };
         });
+    }
 
-        /* =======================================================
-           SERVER STATUS API LOGIK (FALIXNODES PROXY SUPPORT)
-        ======================================================= */
-        const QUERY_IP = "5.9.89.83:41468";
-        
-        function fetchServerStatus() {
-            const statusEl = document.getElementById('server-status');
-            const playersEl = document.getElementById('player-count');
-            const versionEl = document.getElementById('server-version');
-
-            // API Abfrage über CORS Proxy (allorigins), um Browser-Blockaden bei Falix-Ports zu vermeiden
-            const apiUrl = "https://api.mcstatus.io/v2/status/java/" + QUERY_IP;
-            const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(apiUrl);
-
-            fetch(proxyUrl)
-                .then(response => {
-                    if (!response.ok) throw new Error("Netzwerk-Antwort war nicht ok");
-                    return response.json();
-                })
-                .then(data => {
-                    if (data && data.online) {
-                        statusEl.innerText = "ONLINE";
-                        statusEl.className = "text-lg font-bold text-green-400";
-                        
-                        const onlinePlayers = data.players ? data.players.online : 0;
-                        const maxPlayers = data.players ? data.players.max : 0;
-                        playersEl.innerText = `${onlinePlayers} / ${maxPlayers}`;
-
-                        const verName = (data.version && data.version.name_clean) ? data.version.name_clean : (data.version ? data.version.name_raw : "1.20.x");
-                        versionEl.innerText = verName;
-                    } else {
-                        // Fallback-Abfrage falls mcstatus Offline meldet
-                        fetchFallback();
-                    }
-                })
-                .catch(err => {
-                    console.warn("Proxy/MCStatus Fehler, versuche Fallback API:", err);
-                    fetchFallback();
-                });
-        }
-
-        function fetchFallback() {
-            const statusEl = document.getElementById('server-status');
-            const playersEl = document.getElementById('player-count');
-            const versionEl = document.getElementById('server-version');
-
-            fetch("https://api.mcsrvstat.us/2/" + QUERY_IP)
-                .then(res => res.json())
-                .then(data => {
-                    if (data && data.online) {
-                        statusEl.innerText = "ONLINE";
-                        statusEl.className = "text-lg font-bold text-green-400";
-                        playersEl.innerText = `${data.players.online} / ${data.players.max}`;
-                        versionEl.innerText = data.version || "1.20.x";
-                    } else {
-                        statusEl.innerText = "OFFLINE";
-                        statusEl.className = "text-lg font-bold text-red-500";
-                        playersEl.innerText = "0 / 0";
-                        versionEl.innerText = "-";
-                    }
-                })
-                .catch(err => {
-                    console.error("Fallback API Fehler:", err);
-                    statusEl.innerText = "OFFLINE";
-                    statusEl.className = "text-lg font-bold text-red-500";
-                    playersEl.innerText = "0 / 0";
-                    versionEl.innerText = "-";
-                });
-        }
-
-        // Status Refresh Button Action
-        const refreshBtn = document.getElementById('refresh-btn');
-        const refreshIcon = document.getElementById('refresh-icon');
-
-        refreshBtn.addEventListener('click', () => {
-            refreshIcon.classList.add('fa-spin');
-            fetchServerStatus();
-            setTimeout(() => {
-                refreshIcon.classList.remove('fa-spin');
-            }, 800);
+    // 2) mcstatus.io
+    function queryMcstatus() {
+      return fetch("https://api.mcstatus.io/v2/status/java/" + QUERY_IP, { signal: timeoutSignal(6000) })
+        .then(res => { if (!res.ok) throw new Error("mcstatus: Fehler"); return res.json(); })
+        .then(d => {
+          if (!d || !d.online) throw new Error("mcstatus: Server offline");
+          return { online: d.players ? d.players.online : 0, max: d.players ? d.players.max : 0, version: d.version && (d.version.name_clean || d.version.name_raw) };
         });
+    }
 
-        // Initialer Abruf & Intervall-Timer (alle 30 Sekunden)
-        fetchServerStatus();
-        setInterval(fetchServerStatus, 30000);
-    </script>
-    <!-- Service Worker Registrierung -->
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/zyrexsmp/sw.js');
+    function fetchServerStatus() {
+      // Promise.any: erste erfolgreiche Antwort zählt; nur wenn beide scheitern -> OFFLINE
+      Promise.any([queryMcping(), queryMcstatus()])
+        .then(r => setOnline(r.online, r.max, r.version))
+        .catch(() => setOffline());
+    }
+
+    // Aktualisieren-Knopf
+    const refreshBtn = document.getElementById('refresh-btn');
+    const refreshIcon = document.getElementById('refresh-icon');
+
+    refreshBtn.addEventListener('click', () => {
+      refreshIcon.classList.add('spin');
+      fetchServerStatus();
+      setTimeout(() => refreshIcon.classList.remove('spin'), 800);
     });
-  }
-</script>
+
+    // Initialer Abruf & Intervall (alle 30 Sekunden)
+    fetchServerStatus();
+    setInterval(fetchServerStatus, 30000);
+  </script>
+
+  <!-- Service Worker Registrierung -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/zyrexsmp/sw.js');
+      });
+    }
+  </script>
+  <script>
+    /* Hamburger-Menü */
+    (function () {
+      const btn = document.getElementById('menu-btn');
+      const menu = document.getElementById('nav-menu');
+      const path = document.getElementById('menu-path');
+      const BARS = 'M4 6h16M4 12h16M4 18h16';
+      const CROSS = 'M6 6l12 12M18 6L6 18';
+      let isOpen = false;
+
+      function toggleMenu() {
+        isOpen = !isOpen;
+        btn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          menu.classList.add('show');
+          setTimeout(() => menu.classList.add('visible'), 10);
+          path.setAttribute('d', CROSS);
+          btn.classList.add('open');
+        } else {
+          menu.classList.remove('visible');
+          setTimeout(() => { if (!isOpen) menu.classList.remove('show'); }, 300);
+          path.setAttribute('d', BARS);
+          btn.classList.remove('open');
+        }
+      }
+
+      btn.addEventListener('click', toggleMenu);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen) toggleMenu(); });
+    })();
+  </script>
 </body>
 </html>
