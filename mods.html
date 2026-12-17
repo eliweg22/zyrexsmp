@@ -239,6 +239,7 @@
 
     /* Icon links (mit Farbverlauf als Standard) */
     .mod-icon {
+      position: relative;
       width: 68px;
       height: 68px;
       border-radius: 14px;
@@ -251,10 +252,25 @@
       justify-content: center;
     }
 
+    .mod-icon-fallback {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      user-select: none;
+    }
+
     .mod-icon img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: none;
+      z-index: 2;
+    }
+
+    .mod-icon img.loaded {
       display: block;
     }
 
@@ -416,12 +432,13 @@
       Kopiere einfach einen der Blöcke unten und füge ihn hier ein!
 
       1) KATEGORIE-TRENNER (Vorlage):
-      <div class="category-divider"><span>Performance</span></div>
+      <div class="category-divider"><span>Kategoriename</span></div>
 
       2) MOD-BLOCK (Vorlage):
       <article class="mod-card">
         <div class="mod-icon">
-          <img src="dein-bild.png" alt="Mod Name" onerror="this.remove()" />
+          <img src="dein-bild.png" alt="Mod Name" onload="this.classList.add('loaded')" onerror="this.remove()" />
+          <span class="mod-icon-fallback">M</span>
         </div>
         <div class="mod-info">
           <h2 class="mod-name">Mod Name</h2>
@@ -439,234 +456,201 @@
 
       Hinweis:
       - Wenn du kein Bild für die Mod hast, lösche einfach die <img>-Zeile
-        (oder lass sie leer): Es wird automatisch ein schöner Farbverlauf angezeigt.
+        (oder lass src leer): Es wird automatisch der Farbverlauf angezeigt.
       - Wenn es nur Modrinth oder nur CurseForge gibt, lösche den anderen <a>-Link.
       ================================================================
     -->
 
     <section class="mod-list" aria-label="Liste empfohlener Mods">
 
-      <!-- KATEGORIE-TRENNER START -->
+      <!-- ==================== KATEGORIE: PERFORMANCE ==================== -->
       <div class="category-divider"><span>Performance</span></div>
-      <!-- KATEGORIE-TRENNER ENDE -->
 
-      <!-- MOD-BLOCK START (Vorlage zum Kopieren & Ausfüllen) -->
+      <!-- MOD: Sodium -->
       <article class="mod-card">
         <div class="mod-icon">
-          <!-- Eigenes Icon hier eintragen oder diese Zeile löschen für Farbverlauf -->
-<!-- ==================== KATEGORIE: PERFORMANCE ==================== -->
-<div class="category-divider">
-  <span>Performance</span>
-</div>
+          <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
+          <span class="mod-icon-fallback">S</span>
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">Sodium</h2>
+          <p class="mod-desc">Moderne Rendering-Engine für Minecraft, die die FPS deutlich erhöht und Mikroruckler reduziert.</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/mod/sodium" target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/sodium" target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
 
-<!-- MOD: Sodium -->
-<article class="mod-card">
-  <div class="mod-icon">
-    <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
-    <span class="mod-icon-fallback">S</span>
-  </div>
-  <div class="mod-info">
-    <h2 class="mod-title">Sodium</h2>
-    <p class="mod-desc">Moderne Rendering-Engine für Minecraft, die die FPS deutlich erhöht und Mikroruckler reduziert.</p>
-  </div>
-  <div class="mod-actions">
-    <a href="https://modrinth.com/mod/sodium" target="_blank" rel="noopener noreferrer" class="platform-btn modrinth">
-      <span class="platform-badge">Modrinth</span>
-      <span>Download</span>
-    </a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/sodium" target="_blank" rel="noopener noreferrer" class="platform-btn curseforge">
-      <span class="platform-badge">CurseForge</span>
-      <span>Download</span>
-    </a>
-  </div>
-</article>
+      <!-- MOD: Sodium Extra -->
+      <article class="mod-card">
+        <div class="mod-icon">
+          <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
+          <span class="mod-icon-fallback">SE</span>
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">Sodium Extra</h2>
+          <p class="mod-desc">Erweitert Sodium um viele zusätzliche Grafik-, Partikel- und Animationseinstellungen (ähnlich wie OptiFine).</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/mod/sodium-extra" target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/sodium-extra" target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
 
-<!-- MOD: Sodium Extra -->
-<article class="mod-card">
-  <div class="mod-icon">
-    <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
-    <span class="mod-icon-fallback">SE</span>
-  </div>
-  <div class="mod-info">
-    <h2 class="mod-title">Sodium Extra</h2>
-    <p class="mod-desc">Erweitert Sodium um viele zusätzliche Grafik-, Partikel- und Animationseinstellungen (ähnlich wie OptiFine).</p>
-  </div>
-  <div class="mod-actions">
-    <a href="https://modrinth.com/mod/sodium-extra" target="_blank" rel="noopener noreferrer" class="platform-btn modrinth">
-      <span class="platform-badge">Modrinth</span>
-      <span>Download</span>
-    </a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/sodium-extra" target="_blank" rel="noopener noreferrer" class="platform-btn curseforge">
-      <span class="platform-badge">CurseForge</span>
-      <span>Download</span>
-    </a>
-  </div>
-</article>
+      <!-- MOD: Entity Culling -->
+      <article class="mod-card">
+        <div class="mod-icon">
+          <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
+          <span class="mod-icon-fallback">E</span>
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">Entity Culling</h2>
+          <p class="mod-desc">Verhindert das Rendern von Kreaturen und Block-Entities, die hinter Wänden verdeckt und nicht sichtbar sind.</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/mod/entityculling" target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/entityculling" target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
 
-<!-- MOD: Entity Culling -->
-<article class="mod-card">
-  <div class="mod-icon">
-    <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
-    <span class="mod-icon-fallback">E</span>
-  </div>
-  <div class="mod-info">
-    <h2 class="mod-title">Entity Culling</h2>
-    <p class="mod-desc">Verhindert das Rendern von Kreaturen und Block-Entities, die hinter Wänden verdeckt und nicht sichtbar sind.</p>
-  </div>
-  <div class="mod-actions">
-    <a href="https://modrinth.com/mod/entityculling" target="_blank" rel="noopener noreferrer" class="platform-btn modrinth">
-      <span class="platform-badge">Modrinth</span>
-      <span>Download</span>
-    </a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/entityculling" target="_blank" rel="noopener noreferrer" class="platform-btn curseforge">
-      <span class="platform-badge">CurseForge</span>
-      <span>Download</span>
-    </a>
-  </div>
-</article>
+      <!-- MOD: ImmediatelyFast -->
+      <article class="mod-card">
+        <div class="mod-icon">
+          <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
+          <span class="mod-icon-fallback">I</span>
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">ImmediatelyFast</h2>
+          <p class="mod-desc">Optimiert das Immediate-Mode-Rendering (u. a. HUD, Texte, Schilder und Partikel) für noch flüssigeres Spielen.</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/mod/immediatelyfast" target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/immediatelyfast" target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
 
-<!-- MOD: ImmediatelyFast -->
-<article class="mod-card">
-  <div class="mod-icon">
-    <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
-    <span class="mod-icon-fallback">I</span>
-  </div>
-  <div class="mod-info">
-    <h2 class="mod-title">ImmediatelyFast</h2>
-    <p class="mod-desc">Optimiert das Immediate-Mode-Rendering (u. a. HUD, Texte, Schilder und Partikel) für noch flüssigeres Spielen.</p>
-  </div>
-  <div class="mod-actions">
-    <a href="https://modrinth.com/mod/immediatelyfast" target="_blank" rel="noopener noreferrer" class="platform-btn modrinth">
-      <span class="platform-badge">Modrinth</span>
-      <span>Download</span>
-    </a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/immediatelyfast" target="_blank" rel="noopener noreferrer" class="platform-btn curseforge">
-      <span class="platform-badge">CurseForge</span>
-      <span>Download</span>
-    </a>
-  </div>
-</article>
+      <!-- MOD: FerriteCore -->
+      <article class="mod-card">
+        <div class="mod-icon">
+          <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
+          <span class="mod-icon-fallback">F</span>
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">FerriteCore</h2>
+          <p class="mod-desc">Senkt den Arbeitsspeicherverbrauch (RAM) von Minecraft spürbar, ohne das Spielverhalten zu verändern.</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/mod/ferrite-core" target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/ferritecore-fabric" target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
 
-<!-- MOD: FerriteCore -->
-<article class="mod-card">
-  <div class="mod-icon">
-    <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
-    <span class="mod-icon-fallback">F</span>
-  </div>
-  <div class="mod-info">
-    <h2 class="mod-title">FerriteCore</h2>
-    <p class="mod-desc">Senkt den Arbeitsspeicherverbrauch (RAM) von Minecraft spürbar, ohne das Spielverhalten zu verändern.</p>
-  </div>
-  <div class="mod-actions">
-    <a href="https://modrinth.com/mod/ferrite-core" target="_blank" rel="noopener noreferrer" class="platform-btn modrinth">
-      <span class="platform-badge">Modrinth</span>
-      <span>Download</span>
-    </a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/ferritecore-fabric" target="_blank" rel="noopener noreferrer" class="platform-btn curseforge">
-      <span class="platform-badge">CurseForge</span>
-      <span>Download</span>
-    </a>
-  </div>
-</article>
+      <!-- ==================== KATEGORIE: KOMMUNIKATION ==================== -->
+      <div class="category-divider"><span>Kommunikation</span></div>
 
-<!-- ==================== KATEGORIE: KOMMUNIKATION ==================== -->
-<div class="category-divider">
-  <span>Kommunikation</span>
-</div>
+      <!-- MOD: Simple Voice Chat -->
+      <article class="mod-card">
+        <div class="mod-icon">
+          <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
+          <span class="mod-icon-fallback">V</span>
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">Simple Voice Chat</h2>
+          <p class="mod-desc">Ingame-Proximity-Voice-Chat, um direkt im Spiel mit anderen Spielern in der Nähe oder in Gruppen zu sprechen.</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat" target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
 
-<!-- MOD: Simple Voice Chat -->
-<article class="mod-card">
-  <div class="mod-icon">
-    <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
-    <span class="mod-icon-fallback">V</span>
-  </div>
-  <div class="mod-info">
-    <h2 class="mod-title">Simple Voice Chat</h2>
-    <p class="mod-desc">Ingame-Proximity-Voice-Chat, um direkt im Spiel mit anderen Spielern in der Nähe oder in Gruppen zu sprechen.</p>
-  </div>
-  <div class="mod-actions">
-    <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank" rel="noopener noreferrer" class="platform-btn modrinth">
-      <span class="platform-badge">Modrinth</span>
-      <span>Download</span>
-    </a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat" target="_blank" rel="noopener noreferrer" class="platform-btn curseforge">
-      <span class="platform-badge">CurseForge</span>
-      <span>Download</span>
-    </a>
-  </div>
-</article>
+      <!-- ==================== KATEGORIE: KARTE & UTILITY ==================== -->
+      <div class="category-divider"><span>Karte &amp; Utility</span></div>
 
-<!-- ==================== KATEGORIE: KARTE & UTILITY ==================== -->
-<div class="category-divider">
-  <span>Karte &amp; Utility</span>
-</div>
+      <!-- MOD: Xaero's Minimap -->
+      <article class="mod-card">
+        <div class="mod-icon">
+          <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
+          <span class="mod-icon-fallback">XM</span>
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">Xaero's Minimap</h2>
+          <p class="mod-desc">Übersichtliche Minimap im Vanilla-Stil mit Wegpunkten, Spieler-/Mob-Anzeige und Koordinaten.</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/mod/xaeros-minimap" target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap" target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
 
-<!-- MOD: Xaero's Minimap -->
-<article class="mod-card">
-  <div class="mod-icon">
-    <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
-    <span class="mod-icon-fallback">XM</span>
-  </div>
-  <div class="mod-info">
-    <h2 class="mod-title">Xaero's Minimap</h2>
-    <p class="mod-desc">Übersichtliche Minimap im Vanilla-Stil mit Wegpunkten, Spieler-/Mob-Anzeige und Koordinaten.</p>
-  </div>
-  <div class="mod-actions">
-    <a href="https://modrinth.com/mod/xaeros-minimap" target="_blank" rel="noopener noreferrer" class="platform-btn modrinth">
-      <span class="platform-badge">Modrinth</span>
-      <span>Download</span>
-    </a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap" target="_blank" rel="noopener noreferrer" class="platform-btn curseforge">
-      <span class="platform-badge">CurseForge</span>
-      <span>Download</span>
-    </a>
-  </div>
-</article>
+      <!-- MOD: Xaero's World Map -->
+      <article class="mod-card">
+        <div class="mod-icon">
+          <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
+          <span class="mod-icon-fallback">XW</span>
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">Xaero's World Map</h2>
+          <p class="mod-desc">Vollbild-Weltkarte, die automatisch die erkundete Umgebung speichert und nahtlos mit Xaero's Minimap zusammenarbeitet.</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/mod/xaeros-world-map" target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map" target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
 
-<!-- MOD: Xaero's World Map -->
-<article class="mod-card">
-  <div class="mod-icon">
-    <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
-    <span class="mod-icon-fallback">XW</span>
-  </div>
-  <div class="mod-info">
-    <h2 class="mod-title">Xaero's World Map</h2>
-    <p class="mod-desc">Vollbild-Weltkarte, die automatisch die erkundete Umgebung speichert und nahtlos mit Xaero's Minimap zusammenarbeitet.</p>
-  </div>
-  <div class="mod-actions">
-    <a href="https://modrinth.com/mod/xaeros-world-map" target="_blank" rel="noopener noreferrer" class="platform-btn modrinth">
-      <span class="platform-badge">Modrinth</span>
-      <span>Download</span>
-    </a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map" target="_blank" rel="noopener noreferrer" class="platform-btn curseforge">
-      <span class="platform-badge">CurseForge</span>
-      <span>Download</span>
-    </a>
-  </div>
-</article>
-
-<!-- MOD: Freecam (Fair Play) -->
-<article class="mod-card">
-  <div class="mod-icon">
-    <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
-    <span class="mod-icon-fallback">FC</span>
-  </div>
-  <div class="mod-info">
-    <h2 class="mod-title">Freecam (Fair Play)</h2>
-    <p class="mod-desc">Freie Kamera zum Anschauen von Bauwerken und für Screenshots – in der Fair-Play-Edition ohne durch Wände zu schauen.</p>
-  </div>
-  <div class="mod-actions">
-    <a href="https://modrinth.com/mod/freecam" target="_blank" rel="noopener noreferrer" class="platform-btn modrinth">
-      <span class="platform-badge">Modrinth</span>
-      <span>Download</span>
-    </a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/free-cam" target="_blank" rel="noopener noreferrer" class="platform-btn curseforge">
-      <span class="platform-badge">CurseForge</span>
-      <span>Download</span>
-    </a>
-  </div>
-</article>
-      <!-- MOD-BLOCK ENDE -->
+      <!-- MOD: Freecam (Fair Play) -->
+      <article class="mod-card">
+        <div class="mod-icon">
+          <img src="" alt="" onload="this.classList.add('loaded')" onerror="this.remove()" />
+          <span class="mod-icon-fallback">FC</span>
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">Freecam (Fair Play)</h2>
+          <p class="mod-desc">Freie Kamera zum Anschauen von Bauwerken und für Screenshots – in der Fair-Play-Edition ohne durch Wände zu schauen.</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/mod/freecam" target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/free-cam" target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
 
     </section>
   </main>
