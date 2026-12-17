@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empfohlene Mods | Zyrex-SMP</title>
+  <link rel="icon" type="image/png" href="logo-taskbar.png" />
+  <meta name="theme-color" content="#0b0d12" />
+  <style>
+    :root {
+      --bg-main: #0b0d12;
+      --bg-card: #141720;
+      --bg-card-hover: #1b1f2b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #6366f1;
+      --modrinth: #1bd96a;
+      --curseforge: #f16436;
+      --ok: #22c55e;
+      --bad: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Obere Navigationsleiste */
+    .topbar {
+      width: 100%;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Startseiten-Knopf (Haus-Symbol) */
+    .home-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      text-decoration: none;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .home-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .home-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent);
+    }
+
+    /* Hamburger-Knopf */
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .menu-btn:hover { background-color: var(--bg-card-hover); border-color: var(--accent); color: var(--text-main); }
+    .menu-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; transition: transform 0.3s ease; }
+    .menu-btn.open svg { transform: rotate(90deg); color: var(--text-main); }
+
+    /* Logo (logo.png) */
+    .logo-link { display: flex; align-items: center; }
+    .logo-link img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+    .logo-link img:hover { transform: scale(1.05); }
+
+    /* Vollbild-Navigationsmenü */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(11, 13, 18, 0.94);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .menu-overlay.show { display: flex; }
+    .menu-overlay.visible { opacity: 1; }
+    .menu-nav { width: 100%; max-width: 420px; padding: 0 24px; display: flex; flex-direction: column; gap: 16px; text-align: center; }
+    .menu-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+    .menu-link {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 14px 24px; border-radius: 12px;
+      background-color: var(--bg-card); border: 1px solid var(--border-subtle);
+      color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 1.05rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .menu-link:hover { background-color: var(--bg-card-hover); border-color: var(--accent); }
+    .menu-link.current { border-color: var(--accent); background-color: rgba(99, 102, 241, 0.15); }
+    .menu-link .icon { color: var(--accent); }
+
+    /* Hauptbereich für die Inhalte */
+    .content-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+      flex: 1;
+    }
+
+    /* Gemeinsame Bausteine */
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    .page-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: left;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      margin: 14px 0 12px;
+    }
+
+    .server-info {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .server-info strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Liste aller Mods & Kategorie-Trenner */
+    .mod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Kategorie-Trenner */
+    .category-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+      margin-bottom: 2px;
+    }
+
+    .category-divider:first-child {
+      margin-top: 0;
+    }
+
+    .category-divider span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .category-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-subtle);
+    }
+
+    /* Einzelne Mod-Card (horizontales Layout wie im Screenshot) */
+    .mod-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px 20px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .mod-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: rgba(99, 102, 241, 0.45);
+      transform: translateY(-1px);
+    }
+
+    /* Icon links (mit Farbverlauf als Standard) */
+    .mod-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #6366f1 0%, #3b82f6 55%, #06b6d4 100%);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mod-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Textbereich in der Mitte */
+    .mod-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .mod-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Download-Buttons rechts */
+    .mod-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      min-width: 138px;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      background-color: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .dl-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .dl-btn.modrinth {
+      border-color: rgba(27, 217, 106, 0.35);
+      color: var(--modrinth);
+      background-color: rgba(27, 217, 106, 0.08);
+    }
+    .dl-btn.modrinth:hover {
+      border-color: var(--modrinth);
+      background-color: rgba(27, 217, 106, 0.16);
+    }
+
+    .dl-btn.curseforge {
+      border-color: rgba(241, 100, 54, 0.35);
+      color: var(--curseforge);
+      background-color: rgba(241, 100, 54, 0.08);
+    }
+    .dl-btn.curseforge:hover {
+      border-color: var(--curseforge);
+      background-color: rgba(241, 100, 54, 0.16);
+    }
+
+    .dl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Mobile-Ansicht */
+    @media (max-width: 640px) {
+      .content-container {
+        padding: 28px 16px 48px;
+      }
+
+      .mod-card {
+        flex-wrap: wrap;
+        padding: 14px 16px;
+        gap: 14px;
+      }
+
+      .mod-icon {
+        width: 56px;
+        height: 56px;
+      }
+
+      .mod-actions {
+        width: 100%;
+        flex-direction: row;
+        min-width: 0;
+      }
+
+      .dl-btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Oben links: Startseite (eliweg22.github.io) | Hamburger-Menü | Logo -->
+  <header class="topbar">
+    <div class="nav-left">
+      <a href="https://eliweg22.github.io/" class="home-btn" title="Startseite" aria-label="Startseite">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+        </svg>
+      </a>
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Menü umschalten" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path id="menu-path" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+      <a href="index.html" class="logo-link" aria-label="Zyrex SMP">
+        <img src="logo.png" alt="Zyrex SMP Logo" onerror="this.onerror=null; this.src='https://placehold.co/200x60/141720/6366f1?text=ZYREX-SMP';" />
+      </a>
+    </div>
+  </header>
+
+  <!-- Navigationsmenü (Overlay) -->
+  <div id="nav-menu" class="menu-overlay">
+    <nav class="menu-nav">
+      <p class="menu-label">Navigation</p>
+      <a href="index.html" class="menu-link"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>Startseite</a>
+      <a href="ip.html" class="menu-link"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg>Server-IP</a>
+      <a href="mods.html" class="menu-link current"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Empfohlene Mods</a>
+      <a href="plan.html" class="menu-link"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Stats</a>
+      <a href="contact.html" class="menu-link"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Kontakt</a>
+    </nav>
+  </div>
+
+  <main class="content-container">
+    <!-- Titel, schlichte Trennlinie & Server-Info -->
+    <header class="page-header">
+      <h1 class="page-title">Empfohlene Mods</h1>
+      <hr class="divider" />
+      <p class="server-info">Server-Version: <strong>Purpur 26.3</strong> (hat aber ViaVersion und ViaRewind)</p>
+    </header>
+
+    <!--
+      ================================================================
+      SO FÜGST DU NEUE KATEGORIEN ODER MODS HINZU:
+      Kopiere einfach einen der Blöcke unten und füge ihn hier ein!
+
+      1) KATEGORIE-TRENNER (Vorlage):
+      <div class="category-divider"><span>Performance</span></div>
+
+      2) MOD-BLOCK (Vorlage):
+      <article class="mod-card">
+        <div class="mod-icon">
+          <img src="dein-bild.png" alt="Mod Name" onerror="this.remove()" />
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">Mod Name</h2>
+          <p class="mod-desc">Kurze Beschreibung der Mod in 1–2 Zeilen.</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/mod/..." target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/minecraft/mc-mods/..." target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
+
+      Hinweis:
+      - Wenn du kein Bild für die Mod hast, lösche einfach die <img>-Zeile
+        (oder lass sie leer): Es wird automatisch ein schöner Farbverlauf angezeigt.
+      - Wenn es nur Modrinth oder nur CurseForge gibt, lösche den anderen <a>-Link.
+      ================================================================
+    -->
+
+    <section class="mod-list" aria-label="Liste empfohlener Mods">
+
+      <!-- KATEGORIE-TRENNER START -->
+      <div class="category-divider"><span>Performance</span></div>
+      <!-- KATEGORIE-TRENNER ENDE -->
+
+      <!-- MOD-BLOCK START (Vorlage zum Kopieren & Ausfüllen) -->
+      <article class="mod-card">
+        <div class="mod-icon">
+          <!-- Eigenes Icon hier eintragen oder diese Zeile löschen für Farbverlauf -->
+        </div>
+        <div class="mod-info">
+          <h2 class="mod-name">Mod-Name hier eintragen</h2>
+          <p class="mod-desc">Kurze Beschreibung in 1 bis 2 Zeilen.</p>
+        </div>
+        <div class="mod-actions">
+          <a href="https://modrinth.com/" target="_blank" rel="noopener noreferrer" class="dl-btn modrinth">
+            <span class="dl-dot"></span>Modrinth
+          </a>
+          <a href="https://www.curseforge.com/" target="_blank" rel="noopener noreferrer" class="dl-btn curseforge">
+            <span class="dl-dot"></span>CurseForge
+          </a>
+        </div>
+      </article>
+      <!-- MOD-BLOCK ENDE -->
+
+    </section>
+  </main>
+
+  <script>
+    /* Hamburger-Menü */
+    (function () {
+      const btn = document.getElementById('menu-btn');
+      const menu = document.getElementById('nav-menu');
+      const path = document.getElementById('menu-path');
+      const BARS = 'M4 6h16M4 12h16M4 18h16';
+      const CROSS = 'M6 6l12 12M18 6L6 18';
+      let isOpen = false;
+
+      function toggleMenu() {
+        isOpen = !isOpen;
+        btn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          menu.classList.add('show');
+          setTimeout(() => menu.classList.add('visible'), 10);
+          path.setAttribute('d', CROSS);
+          btn.classList.add('open');
+        } else {
+          menu.classList.remove('visible');
+          setTimeout(() => { if (!isOpen) menu.classList.remove('show'); }, 300);
+          path.setAttribute('d', BARS);
+          btn.classList.remove('open');
+        }
+      }
+
+      btn.addEventListener('click', toggleMenu);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen) toggleMenu(); });
+    })();
+  </script>
+</body>
+</html>
